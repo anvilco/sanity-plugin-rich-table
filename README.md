@@ -36,7 +36,7 @@ Please be aware, that this plugin is still growing - so while this first version
 | 1.1.x          | 5.x (≥ 5.11.0) | 19    | ≥ 18   |
 | 1.0.5          | 3.x / 4.x / 5.x (< 5.13) | 18–19 | ≥ 18   |
 
-> **2.0.0** moves `sanity`, `@sanity/ui`, `@sanity/icons`, `react`, `react-dom` and `styled-components` to `peerDependencies`, so the plugin uses the Studio's own copies instead of installing its own. It targets `@sanity/ui` 4 and `@sanity/icons` 5, which ship with Sanity 6. On Sanity 5, pin the plugin to 1.1.x:
+> **2.0.0** moves `sanity`, `react`, `react-dom` and `styled-components` to `peerDependencies`, so the plugin uses the Studio's own copies instead of installing its own. It depends on `@sanity/ui` 4 and `@sanity/icons` 5, the versions Sanity 6 uses, so package managers share the Studio's copies. On Sanity 5, pin the plugin to 1.1.x:
 >
 > ```sh
 > npm install @anvilco-pkg/sanity-plugin-rich-table@^1.1.12
@@ -60,7 +60,7 @@ pnpm add @anvilco-pkg/sanity-plugin-rich-table
 yarn add @anvilco-pkg/sanity-plugin-rich-table
 ```
 
-The Studio must provide the peer dependencies itself: `sanity`, `@sanity/ui`, `@sanity/icons`, `react`, `react-dom` and `styled-components`. npm 7+ and pnpm install missing peers automatically. With Yarn, add any your Studio does not already list in its `package.json`.
+The Studio must provide the peer dependencies itself: `sanity`, `react`, `react-dom` and `styled-components`. npm 7+ and pnpm install missing peers automatically. With Yarn, add any your Studio does not already list in its `package.json`.
 
 ## Usage
 
