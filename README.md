@@ -32,10 +32,17 @@ Please be aware, that this plugin is still growing - so while this first version
 
 | Plugin version | Sanity | React | Node   |
 | -------------- | ------ | ----- | ------ |
-| **≥ 1.1.0**   | **5.x** (≥ 5.11.0) | 19    | ≥ 18   |
+| **≥ 2.0.0**   | **6.x** (≥ 6.28.2) | 19    | ≥ 22.12 |
+| 1.1.x          | 5.x (≥ 5.11.0) | 19    | ≥ 18   |
 | 1.0.5          | 3.x / 4.x / 5.x (< 5.13) | 18–19 | ≥ 18   |
 
-> **Why the change?** Starting with Sanity **5.13.0**, the internal `@portabletext/sanity-bridge` package was upgraded to v3, which requires `@portabletext/editor` v6 and `@portabletext/toolbar` v7. These packages in turn require **React 19**. Plugin versions **≥ 1.1.0** ship the updated `@portabletext/*` stack so that studio builds (`sanity build`, `sanity deploy`, etc.) work correctly.
+> **2.0.0** moves `sanity`, `react`, `react-dom` and `styled-components` to `peerDependencies`, so the plugin uses the Studio's own copies instead of installing its own. It depends on `@sanity/ui` 4 and `@sanity/icons` 5, the versions Sanity 6 uses, so package managers share the Studio's copies. On Sanity 5, pin the plugin to 1.1.x:
+>
+> ```sh
+> npm install @anvilco-pkg/sanity-plugin-rich-table@^1.1.12
+> ```
+
+> **Why 1.1.0?** Starting with Sanity **5.13.0**, the internal `@portabletext/sanity-bridge` package was upgraded to v3, which requires `@portabletext/editor` v6 and `@portabletext/toolbar` v7. These packages in turn require **React 19**. Plugin versions **≥ 1.1.0** ship the updated `@portabletext/*` stack so that studio builds (`sanity build`, `sanity deploy`, etc.) work correctly.
 >
 > If you are on **Sanity 3 or 4** (React 18), pin the plugin to the last compatible release:
 >
@@ -52,6 +59,8 @@ pnpm add @anvilco-pkg/sanity-plugin-rich-table
 # or
 yarn add @anvilco-pkg/sanity-plugin-rich-table
 ```
+
+The Studio must provide the peer dependencies itself: `sanity`, `react`, `react-dom` and `styled-components`. npm 7+ and pnpm install missing peers automatically. With Yarn, add any your Studio does not already list in its `package.json`.
 
 ## Usage
 

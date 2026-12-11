@@ -1,6 +1,8 @@
-import {EllipsisHorizontalIcon, EllipsisVerticalIcon} from '@sanity/icons'
+import {EllipsisHorizontalIcon} from '@sanity/icons/EllipsisHorizontal'
+import {EllipsisVerticalIcon} from '@sanity/icons/EllipsisVertical'
 import {PatchOperations} from '@sanity/types'
-import {Button, Menu, MenuButton, MenuDivider, MenuItem} from '@sanity/ui'
+import {Button} from '@sanity/ui'
+import {Menu, MenuButton, MenuDivider, MenuItem} from '@sanity/ui/menu'
 import {ComponentType, useCallback} from 'react'
 import {
   TbArrowBarLeft,

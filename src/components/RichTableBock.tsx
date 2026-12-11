@@ -14,7 +14,7 @@ const RichTableBock: ComponentType<BlockProps> = (props) => {
       title="Double Click to edit table"
       style={{cursor: 'pointer'}}
     >
-      <Stack space={3}>
+      <Stack gap={3}>
         <Box onClick={handleToggleOpen}>
           {props.renderDefault({
             ...props,

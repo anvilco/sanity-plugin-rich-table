@@ -1,5 +1,6 @@
 import {ToolbarDecoratorSchemaType, useDecoratorButton} from '@portabletext/toolbar'
-import {Box, Button, Text, Tooltip} from '@sanity/ui'
+import {Box, Button, Text} from '@sanity/ui'
+import {Tooltip} from '@sanity/ui/tooltip'
 import {ComponentType} from 'react'
 
 /** Button component for toggling a text decorator (like bold or italic) in the Portable Text editor toolbar.

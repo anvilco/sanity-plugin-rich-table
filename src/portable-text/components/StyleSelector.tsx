@@ -1,6 +1,7 @@
 import {ToolbarSchema, useStyleSelector} from '@portabletext/toolbar'
-import {ChevronDownIcon} from '@sanity/icons'
-import {Button, Card, Menu, MenuButton, MenuItem} from '@sanity/ui'
+import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
+import {Button, Card} from '@sanity/ui'
+import {Menu, MenuButton, MenuItem} from '@sanity/ui/menu'
 import {ComponentType} from 'react'
 
 const StyleSelector: ComponentType<{toolbarSchema: ToolbarSchema}> = ({toolbarSchema}) => {
@@ -18,7 +19,6 @@ const StyleSelector: ComponentType<{toolbarSchema: ToolbarSchema}> = ({toolbarSc
         button={
           <Button
             text={styleDropdownTitle}
-            size={1}
             fontSize={1}
             padding={2}
             mode={'bleed'}

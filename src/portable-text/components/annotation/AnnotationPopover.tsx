@@ -1,7 +1,9 @@
 import {AnnotationPath, PortableTextObject} from '@portabletext/editor'
 import {ToolbarAnnotationSchemaType, useAnnotationPopover} from '@portabletext/toolbar'
-import {EditIcon, TrashIcon} from '@sanity/icons'
-import {Box, Button, Flex, Popover, Stack, Text} from '@sanity/ui'
+import {EditIcon} from '@sanity/icons/Edit'
+import {TrashIcon} from '@sanity/icons/Trash'
+import {Box, Button, Flex, Stack, Text} from '@sanity/ui'
+import {Popover} from '@sanity/ui/popover'
 import {ComponentType, useState} from 'react'
 
 import AnnotationDialog from './AnnotationDialog'
@@ -41,7 +43,7 @@ const AnnotationPopover: ComponentType<{
   return (
     <Popover
       content={
-        <Stack space={3} padding={3}>
+        <Stack gap={3} padding={3}>
           {annotationPopover.snapshot.context.annotations.map((annotation) => (
             <Box key={annotation.value._key}>
               <Stack>

@@ -18,7 +18,7 @@ const MAX_VISIBLE_MATCHES = 50
 const EmojiListBox: ComponentType<EmojiListBoxProps> = (props) => {
   if (props.matches.length === 0) {
     return (
-      <Stack space={4} padding={3}>
+      <Stack gap={4} padding={3}>
         <Text size={1} as={'p'}>
           No matches found...
         </Text>

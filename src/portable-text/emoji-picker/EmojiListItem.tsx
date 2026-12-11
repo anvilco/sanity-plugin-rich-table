@@ -11,7 +11,7 @@ interface EmojiListItemProps {
 
 const EmojiListItem: ComponentType<EmojiListItemProps> = (props) => {
   const {match, selected, onMouseEnter, onSelect} = props
-  const ref = useRef<HTMLButtonElement>(null)
+  const ref = useRef<HTMLLIElement>(null)
 
   useEffect(() => {
     if (selected && ref.current) {

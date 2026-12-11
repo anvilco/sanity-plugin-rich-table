@@ -46,7 +46,7 @@ const ConfirmClearTableDialog: ComponentType<ConfirmClearTableDialogProps> = ({
       role="alertdialog"
       aria-busy={isProcessing}
     >
-      <Stack space={4} padding={4} id={descriptionId}>
+      <Stack gap={4} padding={4} id={descriptionId}>
         <Box>
           <Text size={1} weight={'semibold'}>
             Are you sure you want to clear the entire table?

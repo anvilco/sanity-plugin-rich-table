@@ -1,5 +1,7 @@
-import {ExpandIcon, ResetIcon} from '@sanity/icons'
-import {Box, Button, Flex, Inline, Stack, Switch, Text, Tooltip} from '@sanity/ui'
+import {ExpandIcon} from '@sanity/icons/Expand'
+import {ResetIcon} from '@sanity/icons/Reset'
+import {Box, Button, Flex, Inline, Stack, Switch, Text} from '@sanity/ui'
+import {Tooltip} from '@sanity/ui/tooltip'
 import {ChangeEvent, ComponentType, Suspense, useCallback, useMemo, useState} from 'react'
 import {
   getPublishedId,
@@ -62,7 +64,7 @@ const RichTableInput: ComponentType<
   )
 
   return (
-    <Stack space={4} as={'section'} aria-label={'Rich table input'}>
+    <Stack gap={4} as={'section'} aria-label={'Rich table input'}>
       <Suspense fallback={<LoadingIndicator />} name={'RichTableInput Suspense'}>
         {!props.value?.rows && (
           <InitialiseTable
@@ -162,7 +164,7 @@ const RichTableInput: ComponentType<
         />
       )}
       <Flex justify={'flex-start'} align={'center'} gap={2} key={`debug-switch-${openDialog}`}>
-        <Inline space={2}>
+        <Inline gap={2}>
           <Text as={'label'} htmlFor={'headers-in-first-column-toggle'} size={0} muted>
             Has headers in first column?
           </Text>

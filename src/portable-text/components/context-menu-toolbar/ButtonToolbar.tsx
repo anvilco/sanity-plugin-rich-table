@@ -1,8 +1,9 @@
 // typescript
 import {EditorConfig} from '@portabletext/editor'
 import {useToolbarSchema} from '@portabletext/toolbar'
-import {BlockContentIcon} from '@sanity/icons'
-import {Box, Card, Flex, Popover, Text} from '@sanity/ui'
+import {BlockContentIcon} from '@sanity/icons/BlockContent'
+import {Box, Card, Flex, Text} from '@sanity/ui'
+import {Popover} from '@sanity/ui/popover'
 import {
   ComponentType,
   KeyboardEvent as ReactKeyboardEvent,
