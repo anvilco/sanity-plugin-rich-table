@@ -112,6 +112,7 @@
     "node": ">=22.12"
   },
   "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
     "exports": {
       ".": "./dist/index.js",
       "./package.json": "./package.json"
