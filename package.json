@@ -119,5 +119,8 @@
   },
   "directories": {
     "doc": "docs"
+  },
+  "volta": {
+    "node": "24.18.1"
   }
 }
