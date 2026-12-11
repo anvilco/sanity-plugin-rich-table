@@ -112,7 +112,7 @@
     "node": ">=22.12"
   },
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com",
+    "registry": "https://npm.pkg.github.com/anvilco-pkg",
     "exports": {
       ".": "./dist/index.js",
       "./package.json": "./package.json"
