@@ -32,21 +32,22 @@ function run(cmd, opts = {}) {
 }
 
 function main() {
-  const useLegacyPeer = process.env.LEGACY_PEER !== '0';
+  const tarballBaseName = `${pkg.name.replace('/', '-').replace('@', '')}-${pkg.version}.tgz`;
+  const tarball = path.join(root, tarballBaseName);
+  if (!fs.existsSync(tarball)) {
+    console.error(`Missing ${tarballBaseName}. Run \`npm pack\` first so this tests the local build.`);
+    process.exit(1);
+  }
+  const pluginRef = `file:${tarball}`;
+
+  const useLegacyPeer = process.env.LEGACY_PEER === '1';
   console.log(`Testing plugin install across ${STUDIOS.map((s) => s.name).join(', ')}...`);
-  if (useLegacyPeer) console.log('(using npm --legacy-peer-deps so all versions can install)\n');
-  else console.log('(strict peer deps)\n');
+  console.log(useLegacyPeer ? '(using npm --legacy-peer-deps)\n' : '(strict peer deps)\n');
 
   if (fs.existsSync(testDir)) {
     fs.rmSync(testDir, { recursive: true });
   }
   fs.mkdirSync(testDir, { recursive: true });
-
-  const tarballBaseName = `${pkg.name.replace('/', '-').replace('@', '')}-${pkg.version}.tgz`;
-  const tarball = path.join(root, tarballBaseName);
-  const pluginRef = fs.existsSync(tarball)
-    ? `file:${tarball}`
-    : '@anvilco-pkg/sanity-plugin-rich-table';
 
   const results = [];
 
