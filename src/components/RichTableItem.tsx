@@ -13,7 +13,7 @@ const RichTableItem: ComponentType<ItemProps> = (props) => {
       tone={props.focused ? 'primary' : 'default'}
       style={{cursor: 'pointer'}}
     >
-      <Stack space={3}>
+      <Stack gap={3}>
         <Box onClick={handleToggleOpen}>
           {props.renderDefault({
             ...props,

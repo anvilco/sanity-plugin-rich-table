@@ -42,7 +42,7 @@ const AnnotationDialog: ComponentType<{
         {props.annotation.schemaType.fields?.map((field, index) => {
           if (field.type === 'string') {
             return (
-              <Stack space={3} key={field.name}>
+              <Stack gap={3} key={field.name}>
                 <Text as={'label'} size={0} htmlFor={field.name}>
                   {field.title}
                 </Text>

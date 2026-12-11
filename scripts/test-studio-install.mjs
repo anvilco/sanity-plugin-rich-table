@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Tests installing @anvilco-pkg/sanity-plugin-rich-table in minimal Studio setups
- * for Sanity 3, 4, and 5. Exits 0 if all installs succeed; prints summary.
+ * for Sanity 6. Exits 0 if all installs succeed; prints summary.
  * Run from repo root: node scripts/test-studio-install.mjs
  */
 
@@ -17,30 +17,12 @@ const testDir = path.join(root, 'tmp-studio-install-test');
 
 const STUDIOS = [
   {
-    name: 'Sanity 3 (3.56)',
+    name: 'Sanity 6 (6.28)',
     deps: {
-      react: '^18.2.0',
-      'react-dom': '^18.2.0',
-      sanity: '^3.56.0',
-      'styled-components': '^6.1.0',
-    },
-  },
-  {
-    name: 'Sanity 4 (4.22)',
-    deps: {
-      react: '^18.2.0',
-      'react-dom': '^18.2.0',
-      sanity: '^4.22.0',
-      'styled-components': '^6.1.0',
-    },
-  },
-  {
-    name: 'Sanity 5 (5.11)',
-    deps: {
-      react: '^19.2.0',
-      'react-dom': '^19.2.0',
-      sanity: '^5.11.0',
-      'styled-components': '^6.3.0',
+      react: '^19.2.2',
+      'react-dom': '^19.2.2',
+      sanity: '^6.28.2',
+      'styled-components': '^6.1.15',
     },
   },
 ];
@@ -51,9 +33,9 @@ function run(cmd, opts = {}) {
 
 function main() {
   const useLegacyPeer = process.env.LEGACY_PEER !== '0';
-  console.log('Testing plugin install across Sanity 3, 4, 5...');
+  console.log(`Testing plugin install across ${STUDIOS.map((s) => s.name).join(', ')}...`);
   if (useLegacyPeer) console.log('(using npm --legacy-peer-deps so all versions can install)\n');
-  else console.log('(strict peer deps – only Sanity 5 may pass)\n');
+  else console.log('(strict peer deps)\n');
 
   if (fs.existsSync(testDir)) {
     fs.rmSync(testDir, { recursive: true });

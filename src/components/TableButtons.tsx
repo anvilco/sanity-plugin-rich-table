@@ -1,5 +1,6 @@
-import {AddIcon} from '@sanity/icons'
-import {Box, Button, Flex, Stack, Text, Tooltip} from '@sanity/ui'
+import {AddIcon} from '@sanity/icons/Add'
+import {Box, Button, Flex, Stack, Text} from '@sanity/ui'
+import {Tooltip} from '@sanity/ui/tooltip'
 import {ComponentType, ReactNode} from 'react'
 import {OperationsAPI} from 'sanity'
 
@@ -30,7 +31,7 @@ const TableButtons: ComponentType<TableButtonsProps> = (props) => {
   if (readOnly) return props.children
 
   return (
-    <Stack space={4} aria-label="Table controls">
+    <Stack gap={4} aria-label="Table controls">
       <Flex gap={4}>
         {props.children}
         <Tooltip

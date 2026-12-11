@@ -11,7 +11,7 @@ export interface CommandListItemProps {
 }
 
 const CommandListItem: ComponentType<CommandListItemProps> = (props) => {
-  const ref = useRef<HTMLButtonElement>(null)
+  const ref = useRef<HTMLLIElement>(null)
 
   useEffect(() => {
     if (props.selected && ref.current) {

@@ -20,6 +20,14 @@ describe('richTableObject schema', () => {
     expect(rowsField?.type).toBe('array')
   })
 
+  it('uses the top-level row type directly for GraphQL compatibility', () => {
+    const rowsField = richTableObject.fields.find((f) => f.name === 'rows')
+    const rowMember = rowsField?.of?.[0]
+
+    expect(rowMember?.type).toBe('richTableRow')
+    expect(rowMember).not.toHaveProperty('name')
+  })
+
   it('has columnHeaders field', () => {
     const columnHeadersField = richTableObject.fields.find((f) => f.name === 'columnHeaders')
     expect(columnHeadersField).toBeDefined()
@@ -64,6 +72,14 @@ describe('rowObject schema', () => {
     const cellsField = rowObject.fields.find((f) => f.name === 'cells')
     expect(cellsField).toBeDefined()
     expect(cellsField?.type).toBe('array')
+  })
+
+  it('uses the top-level cell type directly for GraphQL compatibility', () => {
+    const cellsField = rowObject.fields.find((f) => f.name === 'cells')
+    const cellMember = cellsField?.of?.[0]
+
+    expect(cellMember?.type).toBe('richTableCell')
+    expect(cellMember).not.toHaveProperty('name')
   })
 
   it('has preview configuration', () => {

@@ -1,6 +1,6 @@
 import {link} from '@portabletext/keyboard-shortcuts'
 import {ExtendAnnotationSchemaType} from '@portabletext/toolbar'
-import {LinkIcon} from '@sanity/icons'
+import {LinkIcon} from '@sanity/icons/Link'
 
 export const extendAnnotation: ExtendAnnotationSchemaType = (annotation) => {
   if (annotation.name === 'link') {

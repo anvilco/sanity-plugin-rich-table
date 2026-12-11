@@ -232,7 +232,7 @@ const Table: ComponentType<
       </TableButtons>
       {isInDialog && (
         <Flex gap={3} justify={'flex-start'} align={'center'} paddingTop={3}>
-          <Inline space={2}>
+          <Inline gap={2}>
             <Text as={'label'} htmlFor={'headers-in-first-column-toggle'} size={0} muted>
               Has headers in first column
             </Text>
